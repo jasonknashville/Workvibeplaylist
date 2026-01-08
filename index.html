@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jason's Focus & Calm Board</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --btn-bg: #0f172a;
+      --btn-bg-hover: #1d283a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 45%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 720px;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    header {
+      margin-bottom: 1.5rem;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .title-pill {
+      font-size: 0.8rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .mode-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(8,14,29,0.98));
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding: 0.9rem 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.85);
+    }
+
+    .mode-tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .mode-emoji {
+      font-size: 1.05rem;
+    }
+
+    .mode-tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .mode-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.1rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #a5f3fc;
+    }
+
+    .pill-warm {
+      background: rgba(249, 115, 22, 0.09);
+      border-color: rgba(251, 146, 60, 0.6);
+      color: #fed7aa;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.1rem;
+    }
+
+    .btn {
+      flex: 1 1 46%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.8rem;
+      padding: 0.55rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top, var(--btn-bg), #020617);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .btn span {
+      font-size: 0.8rem;
+    }
+
+    .btn small {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .btn:hover,
+    .btn:active {
+      background: radial-gradient(circle at top, var(--btn-bg-hover), #020617);
+      border-color: var(--accent);
+    }
+
+    .btn-focus {
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-warm {
+      border-color: rgba(251, 146, 60, 0.8);
+      box-shadow: 0 0 0 1px rgba(248, 184, 139, 0.35);
+    }
+
+    .hint {
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-radius: 0.75rem;
+      border: 1px dashed rgba(75,85,99,0.9);
+      padding: 0.6rem 0.7rem;
+      background: radial-gradient(circle at top left, rgba(15,118,110,0.18), transparent 55%);
+    }
+
+    .hint strong {
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 1.1rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="title">
+        Jason’s Focus & Calm Board
+        <span class="title-pill">Endel-style · Free</span>
+      </div>
+      <p class="subtitle">
+        Tap one <strong>Anchor</strong> + one <strong>Texture / Music</strong>. 
+        Use Spotify for music + Safari (YouTube) for noise if you want two layers at once.
+      </p>
+    </header>
+
+    <section class="grid">
+      <!-- FLOW STATE -->
+      <article class="mode-card">
+        <div class="mode-tag-row">
+          <div class="mode-name">
+            <span class="mode-emoji">🚀</span>
+            <span>Flow State · Deep Work</span>
+          </div>
+          <span class="mode-tag">Focus</span>
+        </div>
+        <div class="mode-desc">
+          Default “lock-in” mode. Brown noise as the anchor, rain as gentle movement.
+          <div class="pill-row">
+            <span class="pill">Deep work</span>
+            <span class="pill">Spreadsheets</span>
+            <span class="pill">Writing</span>
+          </div>
+        </div>
+        <div class="button-row">
+          <a class="btn btn-focus" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=brown+noise+10+hours">
+            <span>Brown Noise</span>
+            <small>Anchor</small>
+          </a>
+          <a class="btn" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=rain+on+window+ambience+no+thunder">
+            <span>Rain on Window</span>
+            <small>Texture</small>
+          </a>
+        </div>
+      </article>
+
+      <!-- CAFE + JAZZ -->
+      <article class="mode-card">
+        <div class="mode-tag-row">
+          <div class="mode-name">
+            <span class="mode-emoji">☕</span>
+            <span>Café + Jazz Mode</span>
+          </div>
+          <span class="mode-tag">Creative</span>
+        </div>
+        <div class="mode-desc">
+          Feels like working in a coffee shop. Light chatter + jazz for creative work.
+          <div class="pill-row">
+            <span class="pill">Newsletters</span>
+            <span class="pill">Marketing ideas</span>
+            <span class="pill">Light admin</span>
+          </div>
+        </div>
+        <div class="button-row">
+          <a class="btn" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=coffee+shop+ambience+low+chatter">
+            <span>Café Ambience</span>
+            <small>Room tone</small>
+          </a>
+          <a class="btn btn-focus" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=lofi+jazz+beats+no+lyrics">
+            <span>Lo-Fi Jazz</span>
+            <small>Music</small>
+          </a>
+        </div>
+      </article>
+
+      <!-- HIGH GEAR / DEFTONES -->
+      <article class="mode-card">
+        <div class="mode-tag-row">
+          <div class="mode-name">
+            <span class="mode-emoji">⚡️</span>
+            <span>High Gear · Deftones</span>
+          </div>
+          <span class="mode-tag">Push</span>
+        </div>
+        <div class="mode-desc">
+          For “let’s get this done” sessions. Noise for stability, Deftones for drive.
+          <div class="pill-row">
+            <span class="pill">Big push</span>
+            <span class="pill">Backlog cleanup</span>
+            <span class="pill">CRM grind</span>
+          </div>
+        </div>
+        <div class="button-row">
+          <a class="btn" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=brown+noise+focus">
+            <span>Brown Noise</span>
+            <small>Anchor</small>
+          </a>
+          <a class="btn btn-focus" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=deftones+instrumental+mix">
+            <span>Deftones Instrumental</span>
+            <small>Energy</small>
+          </a>
+        </div>
+      </article>
+
+      <!-- WIND DOWN -->
+      <article class="mode-card">
+        <div class="mode-tag-row">
+          <div class="mode-name">
+            <span class="mode-emoji">🌙</span>
+            <span>Wind-Down / Sleep</span>
+          </div>
+          <span class="mode-tag">Calm</span>
+        </div>
+        <div class="mode-desc">
+          Softer noise + fireplace/rain. Designed to switch your brain off, not up.
+          <div class="pill-row">
+            <span class="pill pill-warm">Evening</span>
+            <span class="pill pill-warm">Post-soccer</span>
+            <span class="pill pill-warm">Bedtime</span>
+          </div>
+        </div>
+        <div class="button-row">
+          <a class="btn btn-warm" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=soft+brown+noise+sleep">
+            <span>Soft Brown Noise</span>
+            <small>Anchor</small>
+          </a>
+          <a class="btn btn-warm" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=fireplace+and+rain+sleep+ambience">
+            <span>Fireplace &amp; Rain</span>
+            <small>Texture</small>
+          </a>
+        </div>
+      </article>
+
+      <!-- CABIN MODE -->
+      <article class="mode-card">
+        <div class="mode-tag-row">
+          <div class="mode-name">
+            <span class="mode-emoji">🌲</span>
+            <span>Cabin Mode</span>
+          </div>
+          <span class="mode-tag">Reset</span>
+        </div>
+        <div class="mode-desc">
+          Forest + stream = mental reset. Great for decompressing or reading.
+          <div class="pill-row">
+            <span class="pill">De-stress</span>
+            <span class="pill">Reading</span>
+            <span class="pill">Evening reset</span>
+          </div>
+        </div>
+        <div class="button-row">
+          <a class="btn" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=forest+ambience+gentle+wind">
+            <span>Forest Ambience</span>
+            <small>Anchor</small>
+          </a>
+          <a class="btn" target="_blank" rel="noopener noreferrer"
+             href="https://www.youtube.com/results?search_query=gentle+stream+sounds+sleep">
+            <span>Gentle Stream</span>
+            <small>Texture</small>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <div class="hint">
+      <strong>iPhone tip:</strong> for two layers, play one track in Safari (YouTube) and
+      one in an app like Spotify. Start one, then the other, then adjust volumes from
+      Control Center.
+    </div>
+
+    <footer>
+      Use the same preset for the whole session — the consistency is what trains your brain.
+    </footer>
+  </main>
+</body>
+</html>
